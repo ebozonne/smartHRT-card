@@ -3,6 +3,9 @@
 
 **Read this in other languages:** [Français](README.fr.md) | [English](README.md)
 
+> [!IMPORTANT]
+> **New: [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2) (integration, beta).** It provides this same card plus the ⏰ alarm link (the target hour follows your phone's next alarm), with nothing to declare in the Lovelace resources. To switch: install SmartHRT Card 2 from HACS as an **Integration**, add the integration, then remove this dashboard plugin. Your dashboards keep working unchanged. The ⓘ button on the card shows these steps.
+
 ---
 
 🙏 **Acknowledgments to [@CorentinBarban](https://github.com/CorentinBarban)**: author of the [SmartHRT fork](https://github.com/CorentinBarban/SmartHRT) for which this card is designed.
@@ -22,7 +25,9 @@ A custom Lovelace card for Home Assistant, specifically designed to control and 
 * **Intuitive Control**: Touch-friendly arc interface to adjust the target temperature setpoint.
 * **Safety Lock**: Prevents accidental changes on the touchscreen.
 * **Status Display**: Clear visualization of current state (heating, recovery, lag, etc.) and time remaining until the next recovery cycle.
-* **Integrated Expert Mode**: Native generation of a scatter plot to analyze RCth history vs. wind speed, directly on the card.
+* **Integrated Expert Mode**: Scatter plot of the RCth measured each night vs. the 4 h average wind, with the current model curve.
+* **Visual editor**: pick the SmartHRT instance from a list, no YAML needed.
+* **Next event**: time until the heating stop during the day, until the recovery start at night.
 * **Dark/Light Mode**: Automatically adapts to your Home Assistant dashboard theme.
 
 ![Features](images/explanations.png)
@@ -58,7 +63,13 @@ name: 🛁 Bathroom
 
 | Parameter | Example | Description |
 | -------- | -------- | -------- |
-| `prefix:` | `living_room` | **REQUIRED**: The SmartHRT instance name (e.g., salon, bedroom) |
-| `name:` | `My Living Room` | **OPTIONAL**: The title displayed on the card |
+| `device_id:` | *(set by the visual editor)* | The SmartHRT instance (device). Either `device_id` or `prefix` is required |
+| `prefix:` | `living_room` | Legacy alternative: the SmartHRT instance name (e.g., salon, bedroom) |
+| `name:` | `My Living Room` | **OPTIONAL**: The title displayed on the card (Default: device name) |
 | `min_temp:` | `13` | **OPTIONAL**: Minimum temperature on the arc (Default: 13) |
 | `max_temp:` | `26` | **OPTIONAL**: Maximum temperature on the arc (Default: 26) |
+| `history_days:` | `10` | **OPTIONAL**: Expert chart history in days (Default: 10) |
+
+## Changelog
+
+**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2).
