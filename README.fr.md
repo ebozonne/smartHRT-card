@@ -3,7 +3,7 @@
 **Read this in other languages:** [Français](README.fr.md) | [English](README.md)
 
 > [!IMPORTANT]
-> **Nouveau : [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2) (intégration, bêta).** Elle fournit cette même carte, plus le lien réveil ⏰ (l'heure cible suit la prochaine alarme de votre téléphone), sans rien déclarer dans les ressources Lovelace. Pour basculer : installez SmartHRT Card 2 depuis HACS comme **Intégration**, ajoutez l'intégration, puis supprimez ce plugin de tableau de bord. Vos tableaux de bord continuent de fonctionner sans changement. Le bouton ⓘ de la carte rappelle ces étapes.
+> **Nouveau : [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2) (intégration).** Elle fournit cette même carte, plus le lien réveil ⏰ (l'heure cible suit la prochaine alarme de votre téléphone), sans rien déclarer dans les ressources Lovelace. Pour basculer : installez SmartHRT Card 2 depuis HACS comme **Intégration**, ajoutez l'intégration, puis supprimez ce plugin de tableau de bord. Vos tableaux de bord continuent de fonctionner sans changement. Le bouton ⓘ de la carte rappelle ces étapes.
 >
 > [![Ouvrir votre instance Home Assistant et ouvrir un dépôt dans HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ebozonne&repository=smartHRT-card2&category=integration)
 
@@ -69,7 +69,7 @@ Si vous installez la carte **à la main** (copie dans `/config/www/`), placez au
 
 ### Changelog
 
-**1.3.0 (bêta)** — Éditeur visuel ; entités retrouvées par l'appareil SmartHRT (indépendant de la langue de l'interface) ; graphique expert avec toutes les nuits d'apprentissage (RCth mesuré selon le vent moyen 4 h) et la vraie courbe de référence de l'intégration ; compte à rebours du prochain événement ; bouton ⓘ expliquant le passage à [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), avec boutons « en un clic » My Home Assistant (bêta 2) ; rappel pour supprimer ce plugin une fois l'intégration installée (bêta 3) ; axes du graphique expert lisibles en thème clair (bêta 4).
+**1.3.0** — Éditeur visuel ; entités retrouvées par l'appareil SmartHRT (indépendant de la langue de l'interface) ; graphique expert avec toutes les nuits d'apprentissage (RCth mesuré selon le vent moyen 4 h) et la vraie courbe de référence de l'intégration ; compte à rebours du prochain événement ; bouton ⓘ expliquant le passage à [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), avec boutons « en un clic » My Home Assistant ; rappel pour supprimer ce plugin une fois l'intégration installée ; couleurs du graphique expert issues du thème Home Assistant (clair et sombre).
 
 **1.0.2** — Sélection automatique des suffixes d’entités selon la langue de l’interface Home Assistant (fichiers `translations/*.json`, fallback anglais). Les libellés d’état machine utilisent les traductions intégrées SmartHRT par langue.
 
