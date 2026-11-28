@@ -15,9 +15,7 @@ Une carte Lovelace personnalisée (Custom Card) pour Home Assistant, conçue sp�
 
 ## 📸 Captures d'écran
 
-| Interface Principale | Mode Expert (Analyse RCth) |
-| -------- | -------- |
-| ![Interface Principale](images/smarthrt_front.jpg) | ![Mode Expert](images/smarthrt_back.jpg) |
+![Interface principale et mode expert (analyse RCth)](images/smarthrt-card-lovelace.png)
 
 
 
@@ -34,6 +32,10 @@ Une carte Lovelace personnalisée (Custom Card) pour Home Assistant, conçue sp�
 * **Mode Expert intégré** : Génération native d'un graphique (scatter plot) pour analyser l'historique RCth et la vitesse du vent, directement sur la carte.
 
 * **Mode sombre/clair** : Adaptation automatique au thème de votre tableau de bord Home Assistant.
+
+![Fonctionnalités](images/explanations_fr.png)
+
+🎬 **Prise en main rapide** : vidéo sous-titrée dans le dépôt [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2/blob/main/README.fr.md#-prise-en-main-rapide).
 
 
 
@@ -67,7 +69,7 @@ Si vous installez la carte **à la main** (copie dans `/config/www/`), placez au
 
 ### Changelog
 
-**1.3.0 (bêta)** — Éditeur visuel ; entités retrouvées par l'appareil SmartHRT (indépendant de la langue de l'interface) ; graphique expert avec toutes les nuits d'apprentissage (RCth mesuré selon le vent moyen 4 h) et la vraie courbe de référence de l'intégration ; compte à rebours du prochain événement ; bouton ⓘ expliquant le passage à [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), avec boutons « en un clic » My Home Assistant (bêta 2) ; rappel pour supprimer ce plugin une fois l'intégration installée (bêta 3).
+**1.3.0 (bêta)** — Éditeur visuel ; entités retrouvées par l'appareil SmartHRT (indépendant de la langue de l'interface) ; graphique expert avec toutes les nuits d'apprentissage (RCth mesuré selon le vent moyen 4 h) et la vraie courbe de référence de l'intégration ; compte à rebours du prochain événement ; bouton ⓘ expliquant le passage à [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), avec boutons « en un clic » My Home Assistant (bêta 2) ; rappel pour supprimer ce plugin une fois l'intégration installée (bêta 3) ; axes du graphique expert lisibles en thème clair (bêta 4).
 
 **1.0.2** — Sélection automatique des suffixes d’entités selon la langue de l’interface Home Assistant (fichiers `translations/*.json`, fallback anglais). Les libellés d’état machine utilisent les traductions intégrées SmartHRT par langue.
 

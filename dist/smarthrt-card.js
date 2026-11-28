@@ -422,11 +422,16 @@ class SmartHRTCard extends HTMLElement {
       });
   }
 
+  // Light/dark only tunes shadows and the input color-scheme; text, grid and axis
+  // colors come from the theme CSS variables. Official signal: hass.themes.darkMode.
   _isDark() {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--primary-background-color').trim() || '#fff';
-    const hex = bg.replace(/^#/, '');
-    if (hex.length !== 6) return true;
-    const [r,g,b] = [0,2,4].map(i => parseInt(hex.slice(i,i+2),16));
+    const dm = this._hass?.themes?.darkMode;
+    if (typeof dm === 'boolean') return dm;
+    // Fallback: luminance of the computed card background (any CSS color format).
+    const probe = this.shadowRoot?.querySelector('ha-card') || this;
+    const m = getComputedStyle(probe).backgroundColor.match(/rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/);
+    if (!m) return false;
+    const [r, g, b] = m.slice(1, 4).map(Number);
     return (r*0.299 + g*0.587 + b*0.114) < 128;
   }
   _hexToRgba(hex, a) {
@@ -737,11 +742,8 @@ class SmartHRTCard extends HTMLElement {
 
   // ── Expert face render ───────────────────────────────────────────────
   _renderExpert() {
-    const dark = this._isDark();
-    const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() || '#03a9f4';
-    const textColor = dark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.7)';
-    const gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-    const axisColor = dark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)';
+    // Chart colors follow the HA theme through CSS variables (classes .ch-* below),
+    // never values guessed in JS.
 
     const rcthLW   = parseFloat(this._estate('number_rcth_lw')) || 2.0;
     const relaxVal = parseFloat(this._estate('number_relax'));
@@ -783,25 +785,25 @@ class SmartHRTCard extends HTMLElement {
     const rcStep = Math.ceil(rcStepRaw / rcMag) * rcMag;
     for (let v = 0; v <= rcMax * 1.01; v = Math.round((v + rcStep) * 100) / 100) {
       const y = py(v);
-      gridLines += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W-pad.r}" y2="${y.toFixed(1)}" stroke="${gridColor}" stroke-width="1"/>`;
-      gridLines += `<text x="${(pad.l-4).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="9" fill="${textColor}">${v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)}</text>`;
+      gridLines += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W-pad.r}" y2="${y.toFixed(1)}" class="ch-grid"/>`;
+      gridLines += `<text x="${(pad.l-4).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="9" class="ch-text">${v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)}</text>`;
     }
 
     // Grid lines (vertical) — step 10 km/h
     for (let u = 0; u <= uMax; u += 10) {
       const x = px(u);
-      gridLines += `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H-pad.b}" stroke="${gridColor}" stroke-width="1"/>`;
-      gridLines += `<text x="${x.toFixed(1)}" y="${(H-pad.b+14).toFixed(1)}" text-anchor="middle" font-size="9" fill="${textColor}">${u}</text>`;
+      gridLines += `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H-pad.b}" class="ch-grid"/>`;
+      gridLines += `<text x="${x.toFixed(1)}" y="${(H-pad.b+14).toFixed(1)}" text-anchor="middle" font-size="9" class="ch-text">${u}</text>`;
     }
 
     // Reference curve as used by the integration (interpolate_for_wind, ADR-007):
     // flat at rcthLW below WIND_LOW (10 km/h), linear 10→60, flat at rcthHW above WIND_HIGH (60 km/h).
     const refPts = [[0, rcthLW], [10, rcthLW], [60, rcthHW], [uMax, rcthHW]]
       .map(([u, rc]) => `${px(u).toFixed(1)},${py(rc).toFixed(1)}`).join(' ');
-    const regLine = `<polyline points="${refPts}" fill="none" stroke="${primary}" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.8"/>`;
+    const regLine = `<polyline points="${refPts}" class="ch-ref"/>`;
 
     // Full scatter: filled dots = measured RCth (rcth_calculated), one per learning night.
-    // Opacity fades with the age in days over the history window; latest gets a white rim.
+    // Opacity fades with the age in days over the history window; latest gets a rim in the card background color.
     let dots = '';
     if (pairs.length > 0) {
       const fmt = new Intl.DateTimeFormat(this._getHaLang(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
@@ -811,7 +813,7 @@ class SmartHRTCard extends HTMLElement {
         const isLast = i === pairs.length - 1;
         const ageDays = Math.max(0, (nowMs - p.t) / 86400000);
         const op = (0.9 - 0.7 * Math.min(1, ageDays / spanDays)).toFixed(2); // 0.9 today → 0.2 at window end
-        return `<circle cx="${px(p.u).toFixed(1)}" cy="${py(p.rc).toFixed(1)}" r="${isLast ? 4.5 : 3.5}" fill="${primary}" stroke="${isLast ? 'white' : 'none'}" stroke-width="1" opacity="${op}"><title>${this._tr('label_measured')} ${fmt.format(new Date(p.t))} — ${p.u.toFixed(1)} km/h → ${p.rc.toFixed(1)} h</title></circle>`;
+        return `<circle cx="${px(p.u).toFixed(1)}" cy="${py(p.rc).toFixed(1)}" r="${isLast ? 4.5 : 3.5}" class="ch-dot${isLast ? ' last' : ''}" opacity="${op}"><title>${this._tr('label_measured')} ${fmt.format(new Date(p.t))} — ${p.u.toFixed(1)} km/h → ${p.rc.toFixed(1)} h</title></circle>`;
       }).join('');
     }
 
@@ -819,26 +821,26 @@ class SmartHRTCard extends HTMLElement {
     // It lies on the reference curve, unlike measured points.
     let curDot = '';
     if (uwindNow !== null && rcthNow !== null) {
-      curDot = `<circle cx="${px(uwindNow).toFixed(1)}" cy="${py(rcthNow).toFixed(1)}" r="5" fill="none" stroke="${primary}" stroke-width="2" opacity="0.95"><title>${this._tr('label_model')} — ${uwindNow.toFixed(1)} km/h → ${rcthNow.toFixed(1)} h</title></circle>`;
+      curDot = `<circle cx="${px(uwindNow).toFixed(1)}" cy="${py(rcthNow).toFixed(1)}" r="5" class="ch-model"><title>${this._tr('label_model')} — ${uwindNow.toFixed(1)} km/h → ${rcthNow.toFixed(1)} h</title></circle>`;
     }
 
     // Axes labels
     const axisLabels = `
-      <text x="${(W - pad.r - 2).toFixed(1)}" y="${(H - pad.b - 4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="${textColor}">Uwind (km/h)</text>
-      <text x="${(pad.l + 4).toFixed(1)}" y="${(pad.t + 9).toFixed(1)}" text-anchor="start" font-size="9" font-weight="600" fill="${textColor}">RCth (h)</text>`;
+      <text x="${(W - pad.r - 2).toFixed(1)}" y="${(H - pad.b - 4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" class="ch-title">Uwind (km/h)</text>
+      <text x="${(pad.l + 4).toFixed(1)}" y="${(pad.t + 9).toFixed(1)}" text-anchor="start" font-size="9" font-weight="600" class="ch-title">RCth (h)</text>`;
 
     // Status
     const statusText = this._expertLoading
-      ? `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="11" fill="${textColor}" opacity="0.6">${this._tr('label_loading')}</text>`
+      ? `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="11" class="ch-text">${this._tr('label_loading')}</text>`
       : (pairs.length === 0 && !this._expertLoading
-        ? `<text x="${W/2}" y="${(H/2+10).toFixed(1)}" text-anchor="middle" font-size="10" fill="${textColor}" opacity="0.5">${this._tr('label_no_history')}</text>`
+        ? `<text x="${W/2}" y="${(H/2+10).toFixed(1)}" text-anchor="middle" font-size="10" class="ch-text">${this._tr('label_no_history')}</text>`
         : '');
 
     const chart = `
       <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block; overflow:visible; max-width:100%;">
         ${gridLines}
-        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" stroke="${axisColor}" stroke-width="1"/>
-        <line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="${axisColor}" stroke-width="1"/>
+        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H-pad.b}" class="ch-axis"/>
+        <line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" class="ch-axis"/>
         ${regLine}
         ${dots}
         ${curDot}
@@ -883,6 +885,15 @@ class SmartHRTCard extends HTMLElement {
         .rcth-val { text-align: center; }
         .rcth-val strong { display: block; font-size: 1.25em; font-weight: 400; color: var(--primary-text-color); }
         .npts { font-size: 0.7em; opacity: 0.55; }
+        /* Chart: HA theme variables only (readable in light and dark themes) */
+        .ch-grid  { stroke: var(--divider-color); stroke-width: 1; }
+        .ch-axis  { stroke: var(--secondary-text-color); stroke-width: 1; opacity: 0.5; }
+        .ch-text  { fill: var(--secondary-text-color); }
+        .ch-title { fill: var(--primary-text-color); }
+        .ch-ref   { fill: none; stroke: var(--primary-color); stroke-width: 1.5; stroke-dasharray: 4,3; opacity: 0.8; }
+        .ch-dot   { fill: var(--primary-color); stroke: none; }
+        .ch-dot.last { stroke: var(--card-background-color, var(--ha-card-background, transparent)); stroke-width: 1; }
+        .ch-model { fill: none; stroke: var(--primary-color); stroke-width: 2; opacity: 0.95; }
         .rcth-legend { text-align: center; font-size: 0.62em; color: var(--secondary-text-color); opacity: 0.8; margin-top: 2px; }
       </style>
       <ha-card style="${this._frontHeight ? 'height:'+this._frontHeight+'px;box-sizing:border-box;overflow:hidden;' : ''}"><div class="exp-inner" style="${this._frontHeight ? 'height:100%;box-sizing:border-box;display:flex;flex-direction:column;' : ''}">

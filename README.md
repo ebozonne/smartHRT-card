@@ -18,9 +18,7 @@ A custom Lovelace card for Home Assistant, specifically designed to control and 
 
 ## 📸 Screenshots
 
-| Main Interface | Expert Mode (RCth Analysis) |
-| -------- | -------- |
-| ![Main Interface](images/smarthrt_front.jpg) | ![Expert Mode](images/smarthrt_back.jpg) |
+![Main interface and expert mode (RCth analysis)](images/smarthrt-card-lovelace.png)
 
 ## ✨ Features
 
@@ -33,6 +31,8 @@ A custom Lovelace card for Home Assistant, specifically designed to control and 
 * **Dark/Light Mode**: Automatically adapts to your Home Assistant dashboard theme.
 
 ![Features](images/explanations.png)
+
+🎬 **Quick start**: subtitled video in the [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2#-quick-start) repository.
 
 ## 📥 Installation via HACS
 
@@ -80,4 +80,4 @@ name: 🛁 Bathroom
 
 ## Changelog
 
-**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), with one-click My Home Assistant buttons (beta 2); reminder to remove this plugin once the integration is installed (beta 3).
+**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), with one-click My Home Assistant buttons (beta 2); reminder to remove this plugin once the integration is installed (beta 3); expert chart axes readable with a light theme (beta 4).
