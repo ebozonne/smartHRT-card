@@ -55,7 +55,13 @@
     "info_close": "Close",
     "info_link_hacs": "Open in HACS",
     "info_link_add": "Add the integration",
-    "info_link_github": "Instructions on GitHub"
+    "info_link_github": "Instructions on GitHub",
+    "title_cleanup": "Old SmartHRT Card plugin still installed",
+    "cleanup_title": "Remove the old SmartHRT Card plugin",
+    "cleanup_intro": "The SmartHRT Card integration now provides this card. The old \"SmartHRT Card\" dashboard plugin is still installed: it is no longer needed and may load an outdated card.",
+    "cleanup_step1": "Press \"Open the old plugin in HACS\", then ⋮ → Remove.",
+    "cleanup_step2": "Reload the page. Your dashboards keep working unchanged.",
+    "info_link_plugin": "Open the old plugin in HACS"
   },
   "mode_values": {
     "initializing": "Initializing",

@@ -80,4 +80,4 @@ name: 🛁 Bathroom
 
 ## Changelog
 
-**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), with one-click My Home Assistant buttons (beta 2).
+**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), with one-click My Home Assistant buttons (beta 2); reminder to remove this plugin once the integration is installed (beta 3).

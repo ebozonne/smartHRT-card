@@ -102,12 +102,45 @@ const SMARTHRT_EN_FALLBACK = {
   info_link_hacs: 'Open in HACS',
   info_link_add: 'Add the integration',
   info_link_github: 'Instructions on GitHub',
+  // Cleanup info: integration installed, old dashboard plugin still installed
+  title_cleanup: 'Old SmartHRT Card plugin still installed',
+  cleanup_title: 'Remove the old SmartHRT Card plugin',
+  cleanup_intro: 'The SmartHRT Card integration now provides this card. The old "SmartHRT Card" dashboard plugin is still installed: it is no longer needed and may load an outdated card.',
+  cleanup_step1: 'Press "Open the old plugin in HACS", then ⋮ → Remove.',
+  cleanup_step2: 'Reload the page. Your dashboards keep working unchanged.',
+  info_link_plugin: 'Open the old plugin in HACS',
 };
 
 // My Home Assistant links (standard redirect service): open on the user's own instance.
 const SMARTHRT_LINK_HACS = 'https://my.home-assistant.io/redirect/hacs_repository/?owner=ebozonne&repository=smartHRT-card2&category=integration';
 const SMARTHRT_LINK_ADD = 'https://my.home-assistant.io/redirect/config_flow_start/?domain=smarthrt_card';
 const SMARTHRT_LINK_REPO = 'https://github.com/ebozonne/smartHRT-card2#readme';
+const SMARTHRT_LINK_PLUGIN = 'https://my.home-assistant.io/redirect/hacs_repository/?owner=ebozonne&repository=smartHRT-card&category=plugin';
+const SMARTHRT_CLEANUP_DISMISS_KEY = 'smarthrt-card.cleanup-info-dismissed';
+
+// Every copy of this module records where it was loaded from (before the define
+// guard), so the integration's copy can tell that the legacy plugin is still loaded.
+(window.__SMARTHRT_CARD_SOURCES = window.__SMARTHRT_CARD_SOURCES || []).push(import.meta.url);
+const SMARTHRT_INTEGRATION_PATH = '/smarthrt_card_static/';
+const smarthrtIsLegacyUrl = (u) => /smarthrt-card\.js/i.test(u) && !u.includes(SMARTHRT_INTEGRATION_PATH);
+let SMARTHRT_LEGACY_RESOURCE = null; // null = unknown yet, then true/false (admin users only)
+let SMARTHRT_LEGACY_CHECK = null;
+
+/**
+ * Is the old smartHRT-card dashboard plugin still installed?
+ * 1. Lovelace resources (readable by admins): catches any plugin version, even one
+ *    that did not load because this module defined the card first.
+ * 2. Fallback: another copy of this module was loaded from outside the integration.
+ */
+function smarthrtLegacyPluginPresent(hass) {
+  if (!SMARTHRT_LEGACY_CHECK && hass?.callWS && hass.user?.is_admin) {
+    SMARTHRT_LEGACY_CHECK = hass.callWS({ type: 'lovelace/resources' })
+      .then((res) => { SMARTHRT_LEGACY_RESOURCE = res.some((x) => smarthrtIsLegacyUrl(x.url || '')); })
+      .catch(() => { SMARTHRT_LEGACY_RESOURCE = false; });
+  }
+  return SMARTHRT_LEGACY_RESOURCE === true
+    || window.__SMARTHRT_CARD_SOURCES.some(smarthrtIsLegacyUrl);
+}
 
 let SMARTHRT_KEYS = { ...SMARTHRT_EN_FALLBACK, mode_values: {} };
 const SMARTHRT_INFO_DISMISS_KEY = 'smarthrt-card.upgrade-info-dismissed';
@@ -649,11 +682,7 @@ class SmartHRTCard extends HTMLElement {
         <div class="dialog-box info-box">
           <h3 id="info-title"></h3>
           <p id="info-intro"></p>
-          <ol>
-            <li><span id="info-step1"></span><br><a class="info-link" id="info-link-hacs" target="_blank" rel="noopener" href="${SMARTHRT_LINK_HACS}"></a></li>
-            <li><span id="info-step2"></span><br><a class="info-link" id="info-link-add" target="_blank" rel="noopener" href="${SMARTHRT_LINK_ADD}"></a></li>
-            <li id="info-step3"></li>
-          </ol>
+          <ol id="info-steps"></ol>
           <div class="info-links"><a class="info-link secondary" id="info-link-github" target="_blank" rel="noopener" href="${SMARTHRT_LINK_REPO}"></a></div>
           <div class="dialog-btns">
             <button class="btn-cancel" id="info-dismiss"></button>
@@ -968,7 +997,8 @@ class SmartHRTCard extends HTMLElement {
     this._el.btnInfo.addEventListener('click', () => this._openInfo());
     r.getElementById('info-close').addEventListener('click', () => this._el.infoOverlay.classList.remove('open'));
     r.getElementById('info-dismiss').addEventListener('click', () => {
-      try { localStorage.setItem(SMARTHRT_INFO_DISMISS_KEY, '1'); } catch (e) { /* private mode */ }
+      const key = this._infoMode() === 'cleanup' ? SMARTHRT_CLEANUP_DISMISS_KEY : SMARTHRT_INFO_DISMISS_KEY;
+      try { localStorage.setItem(key, '1'); } catch (e) { /* private mode */ }
       this._el.infoOverlay.classList.remove('open');
       this._update();
     });
@@ -1018,18 +1048,41 @@ class SmartHRTCard extends HTMLElement {
   }
   _closeDialog()   { this._el.dialogOverlay.classList.remove('open'); this._dialogSuffix = null; }
 
-  // ── Upgrade info (card running without the smarthrt_card integration) ─
+  // ── ⓘ info: 'upgrade' = plugin without the integration → install SmartHRT Card 2;
+  //            'cleanup' = integration installed but the old plugin still loaded → remove it.
+  _infoMode() {
+    if (this._config.show_upgrade_info) return 'upgrade';
+    if (!this._alarmAvailable()) return this._config.alarm ? 'upgrade' : null;
+    return smarthrtLegacyPluginPresent(this._hass) ? 'cleanup' : null;
+  }
   _showUpgradeInfo() {
+    const mode = this._infoMode();
+    if (!mode) return false;
     if (this._config.show_upgrade_info) return true;
-    if (!this._config.alarm || this._alarmAvailable()) return false;
-    try { return localStorage.getItem(SMARTHRT_INFO_DISMISS_KEY) !== '1'; } catch (e) { return true; }
+    const key = mode === 'cleanup' ? SMARTHRT_CLEANUP_DISMISS_KEY : SMARTHRT_INFO_DISMISS_KEY;
+    try { return localStorage.getItem(key) !== '1'; } catch (e) { return true; }
   }
   _openInfo() {
-    const set = (id, key) => { this.shadowRoot.getElementById(id).textContent = this._tr(key); };
-    set('info-title', 'info_title'); set('info-intro', 'info_intro');
-    set('info-step1', 'info_step1'); set('info-step2', 'info_step2'); set('info-step3', 'info_step3');
-    set('info-dismiss', 'info_dismiss'); set('info-close', 'info_close');
-    set('info-link-hacs', 'info_link_hacs'); set('info-link-add', 'info_link_add'); set('info-link-github', 'info_link_github');
+    const r = this.shadowRoot;
+    const set = (id, key) => { r.getElementById(id).textContent = this._tr(key); };
+    const cleanup = this._infoMode() === 'cleanup';
+    set('info-title', cleanup ? 'cleanup_title' : 'info_title');
+    set('info-intro', cleanup ? 'cleanup_intro' : 'info_intro');
+    set('info-dismiss', 'info_dismiss'); set('info-close', 'info_close'); set('info-link-github', 'info_link_github');
+    const steps = cleanup
+      ? [['cleanup_step1', SMARTHRT_LINK_PLUGIN, 'info_link_plugin'], ['cleanup_step2']]
+      : [['info_step1', SMARTHRT_LINK_HACS, 'info_link_hacs'], ['info_step2', SMARTHRT_LINK_ADD, 'info_link_add'], ['info_step3']];
+    const ol = r.getElementById('info-steps');
+    ol.replaceChildren(...steps.map(([textKey, href, linkKey]) => {
+      const li = document.createElement('li');
+      li.append(this._tr(textKey));
+      if (href) {
+        const a = Object.assign(document.createElement('a'), { className: 'info-link', href, target: '_blank', rel: 'noopener', textContent: this._tr(linkKey) });
+        li.append(document.createElement('br'), a);
+      }
+      return li;
+    }));
+    this._el.btnInfo.title = this._tr(cleanup ? 'title_cleanup' : 'title_info');
     this._el.infoOverlay.classList.add('open');
   }
 

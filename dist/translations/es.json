@@ -55,7 +55,13 @@
     "info_close": "Cerrar",
     "info_link_hacs": "Abrir en HACS",
     "info_link_add": "Añadir la integración",
-    "info_link_github": "Instrucciones en GitHub"
+    "info_link_github": "Instrucciones en GitHub",
+    "title_cleanup": "Antiguo plugin SmartHRT Card aún instalado",
+    "cleanup_title": "Eliminar el antiguo plugin SmartHRT Card",
+    "cleanup_intro": "La integración SmartHRT Card proporciona ahora esta tarjeta. El antiguo plugin de panel «SmartHRT Card» sigue instalado: ya no es necesario y puede cargar una tarjeta obsoleta.",
+    "cleanup_step1": "Pulse «Abrir el antiguo plugin en HACS» y luego ⋮ → Eliminar.",
+    "cleanup_step2": "Recargue la página. Sus paneles siguen funcionando sin cambios.",
+    "info_link_plugin": "Abrir el antiguo plugin en HACS"
   },
   "mode_values": {
     "initializing": "Inicializando",

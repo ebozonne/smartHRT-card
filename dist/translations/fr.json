@@ -55,7 +55,13 @@
     "info_close": "Fermer",
     "info_link_hacs": "Ouvrir dans HACS",
     "info_link_add": "Ajouter l'intégration",
-    "info_link_github": "Instructions sur GitHub"
+    "info_link_github": "Instructions sur GitHub",
+    "title_cleanup": "Ancien plugin SmartHRT Card encore installé",
+    "cleanup_title": "Supprimer l'ancien plugin SmartHRT Card",
+    "cleanup_intro": "L'intégration SmartHRT Card fournit maintenant cette carte. L'ancien plugin de tableau de bord « SmartHRT Card » est encore installé : il n'est plus utile et peut charger une carte périmée.",
+    "cleanup_step1": "Appuyez sur « Ouvrir l'ancien plugin dans HACS », puis ⋮ → Supprimer.",
+    "cleanup_step2": "Rechargez la page. Vos tableaux de bord continuent de fonctionner sans changement.",
+    "info_link_plugin": "Ouvrir l'ancien plugin dans HACS"
   },
   "mode_values": {
     "initializing": "Initialisation",

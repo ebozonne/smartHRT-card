@@ -67,7 +67,7 @@ Si vous installez la carte **à la main** (copie dans `/config/www/`), placez au
 
 ### Changelog
 
-**1.3.0 (bêta)** — Éditeur visuel ; entités retrouvées par l'appareil SmartHRT (indépendant de la langue de l'interface) ; graphique expert avec toutes les nuits d'apprentissage (RCth mesuré selon le vent moyen 4 h) et la vraie courbe de référence de l'intégration ; compte à rebours du prochain événement ; bouton ⓘ expliquant le passage à [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), avec boutons « en un clic » My Home Assistant (bêta 2).
+**1.3.0 (bêta)** — Éditeur visuel ; entités retrouvées par l'appareil SmartHRT (indépendant de la langue de l'interface) ; graphique expert avec toutes les nuits d'apprentissage (RCth mesuré selon le vent moyen 4 h) et la vraie courbe de référence de l'intégration ; compte à rebours du prochain événement ; bouton ⓘ expliquant le passage à [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), avec boutons « en un clic » My Home Assistant (bêta 2) ; rappel pour supprimer ce plugin une fois l'intégration installée (bêta 3).
 
 **1.0.2** — Sélection automatique des suffixes d’entités selon la langue de l’interface Home Assistant (fichiers `translations/*.json`, fallback anglais). Les libellés d’état machine utilisent les traductions intégrées SmartHRT par langue.
 
