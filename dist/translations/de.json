@@ -48,11 +48,14 @@
     "title_info": "Neu: Weckerverknüpfung — so aktualisieren Sie",
     "info_title": "SmartHRT Card ist jetzt eine Integration",
     "info_intro": "Die neue Version bringt die ⏰-Weckerverknüpfung (die Zielzeit folgt dem nächsten Wecker Ihres Telefons). Sie wird als Integration installiert, die auch diese Karte bereitstellt.",
-    "info_step1": "HACS → ⋮ → Benutzerdefinierte Repositories: https://github.com/ebozonne/smartHRT-card2 mit dem Typ „Integration“ hinzufügen und „SmartHRT Card 2“ herunterladen.",
-    "info_step2": "Home Assistant neu starten, dann Einstellungen → Geräte & Dienste → Integration hinzufügen → „SmartHRT Card“.",
+    "info_step1": "„In HACS öffnen“ drücken (oder HACS → ⋮ → Benutzerdefinierte Repositories: https://github.com/ebozonne/smartHRT-card2 mit dem Typ „Integration“ hinzufügen) und „SmartHRT Card 2“ herunterladen.",
+    "info_step2": "Home Assistant neu starten, dann „Integration hinzufügen“ drücken (oder Einstellungen → Geräte & Dienste → Integration hinzufügen → „SmartHRT Card“).",
     "info_step3": "HACS: Das alte Dashboard-Plugin „SmartHRT Card“ entfernen und die Seite neu laden. Ihre Dashboards funktionieren unverändert weiter.",
     "info_dismiss": "Nicht mehr anzeigen",
-    "info_close": "Schließen"
+    "info_close": "Schließen",
+    "info_link_hacs": "In HACS öffnen",
+    "info_link_add": "Integration hinzufügen",
+    "info_link_github": "Anleitung auf GitHub"
   },
   "mode_values": {
     "initializing": "Initialisierung",

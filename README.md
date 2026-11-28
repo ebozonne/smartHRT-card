@@ -5,6 +5,8 @@
 
 > [!IMPORTANT]
 > **New: [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2) (integration, beta).** It provides this same card plus the ⏰ alarm link (the target hour follows your phone's next alarm), with nothing to declare in the Lovelace resources. To switch: install SmartHRT Card 2 from HACS as an **Integration**, add the integration, then remove this dashboard plugin. Your dashboards keep working unchanged. The ⓘ button on the card shows these steps.
+>
+> [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ebozonne&repository=smartHRT-card2&category=integration)
 
 ---
 
@@ -35,6 +37,12 @@ A custom Lovelace card for Home Assistant, specifically designed to control and 
 ## 📥 Installation via HACS
 
 This card is designed to be easily installed via [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration).
+
+**One click:**
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ebozonne&repository=smartHRT-card&category=plugin)
+
+**Manually:**
 
 1. Open **HACS** in Home Assistant.
 2. Go to the top-right menu (three dots) and select **Custom repositories**.
@@ -72,4 +80,4 @@ name: 🛁 Bathroom
 
 ## Changelog
 
-**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2).
+**1.3.0 (beta)**: visual editor; entities found by SmartHRT device (works whatever the UI language); expert chart shows every learning night (measured RCth vs. 4 h average wind) and the integration's real reference curve; next-event countdown; ⓘ button explaining the switch to [SmartHRT Card 2](https://github.com/ebozonne/smartHRT-card2), with one-click My Home Assistant buttons (beta 2).

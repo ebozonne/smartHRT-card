@@ -48,11 +48,14 @@
     "title_info": "Novità: collegamento sveglia — come aggiornare",
     "info_title": "SmartHRT Card è ora un'integrazione",
     "info_intro": "La nuova versione aggiunge il collegamento sveglia ⏰ (l'ora obiettivo segue la prossima sveglia del telefono). Si installa come integrazione che fornisce anche questa scheda.",
-    "info_step1": "HACS → ⋮ → Repository personalizzati: aggiungere https://github.com/ebozonne/smartHRT-card2 con il tipo «Integrazione», poi scaricare «SmartHRT Card 2».",
-    "info_step2": "Riavviare Home Assistant, poi Impostazioni → Dispositivi e servizi → Aggiungi integrazione → «SmartHRT Card».",
+    "info_step1": "Premere «Apri in HACS» (oppure HACS → ⋮ → Repository personalizzati: aggiungere https://github.com/ebozonne/smartHRT-card2 con il tipo «Integrazione»), poi scaricare «SmartHRT Card 2».",
+    "info_step2": "Riavviare Home Assistant, poi premere «Aggiungi l'integrazione» (oppure Impostazioni → Dispositivi e servizi → Aggiungi integrazione → «SmartHRT Card»).",
     "info_step3": "HACS: rimuovere il vecchio plugin della dashboard «SmartHRT Card», poi ricaricare la pagina. Le dashboard continuano a funzionare senza modifiche.",
     "info_dismiss": "Non mostrare più",
-    "info_close": "Chiudi"
+    "info_close": "Chiudi",
+    "info_link_hacs": "Apri in HACS",
+    "info_link_add": "Aggiungi l'integrazione",
+    "info_link_github": "Istruzioni su GitHub"
   },
   "mode_values": {
     "initializing": "Inizializzazione",

@@ -48,11 +48,14 @@
     "title_info": "Nouveau : lien réveil — comment mettre à jour",
     "info_title": "SmartHRT Card devient une intégration",
     "info_intro": "La nouvelle version ajoute le lien réveil ⏰ (l'heure cible suit la prochaine alarme de votre téléphone). Elle s'installe comme une intégration qui fournit aussi cette carte.",
-    "info_step1": "HACS → ⋮ → Dépôts personnalisés : ajoutez https://github.com/ebozonne/smartHRT-card2 avec le type « Intégration », puis téléchargez « SmartHRT Card 2 ».",
-    "info_step2": "Redémarrez Home Assistant, puis Paramètres → Appareils et services → Ajouter une intégration → « SmartHRT Card ».",
+    "info_step1": "Appuyez sur « Ouvrir dans HACS » (ou HACS → ⋮ → Dépôts personnalisés : ajoutez https://github.com/ebozonne/smartHRT-card2 avec le type « Intégration »), puis téléchargez « SmartHRT Card 2 ».",
+    "info_step2": "Redémarrez Home Assistant, puis appuyez sur « Ajouter l'intégration » (ou Paramètres → Appareils et services → Ajouter une intégration → « SmartHRT Card »).",
     "info_step3": "HACS : supprimez l'ancien plugin de tableau de bord « SmartHRT Card », puis rechargez la page. Vos tableaux de bord continuent de fonctionner sans changement.",
     "info_dismiss": "Ne plus afficher",
-    "info_close": "Fermer"
+    "info_close": "Fermer",
+    "info_link_hacs": "Ouvrir dans HACS",
+    "info_link_add": "Ajouter l'intégration",
+    "info_link_github": "Instructions sur GitHub"
   },
   "mode_values": {
     "initializing": "Initialisation",

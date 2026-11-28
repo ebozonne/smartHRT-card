@@ -48,11 +48,14 @@
     "title_info": "New: alarm link — how to upgrade",
     "info_title": "SmartHRT Card is now an integration",
     "info_intro": "The new version adds the ⏰ alarm link (the target hour follows your phone's next alarm). It is installed as an integration that also provides this card.",
-    "info_step1": "HACS → ⋮ → Custom repositories: add https://github.com/ebozonne/smartHRT-card2 with the type \"Integration\", then download \"SmartHRT Card 2\".",
-    "info_step2": "Restart Home Assistant, then Settings → Devices & services → Add integration → \"SmartHRT Card\".",
+    "info_step1": "Press \"Open in HACS\" (or HACS → ⋮ → Custom repositories: add https://github.com/ebozonne/smartHRT-card2 with the type \"Integration\"), then download \"SmartHRT Card 2\".",
+    "info_step2": "Restart Home Assistant, then press \"Add the integration\" (or Settings → Devices & services → Add integration → \"SmartHRT Card\").",
     "info_step3": "HACS: remove the old \"SmartHRT Card\" dashboard plugin, then reload the page. Your dashboards keep working unchanged.",
     "info_dismiss": "Do not show again",
-    "info_close": "Close"
+    "info_close": "Close",
+    "info_link_hacs": "Open in HACS",
+    "info_link_add": "Add the integration",
+    "info_link_github": "Instructions on GitHub"
   },
   "mode_values": {
     "initializing": "Initializing",

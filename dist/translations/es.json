@@ -48,11 +48,14 @@
     "title_info": "Novedad: enlace de alarma — cómo actualizar",
     "info_title": "SmartHRT Card ahora es una integración",
     "info_intro": "La nueva versión añade el enlace de alarma ⏰ (la hora objetivo sigue la próxima alarma de su teléfono). Se instala como una integración que también proporciona esta tarjeta.",
-    "info_step1": "HACS → ⋮ → Repositorios personalizados: añada https://github.com/ebozonne/smartHRT-card2 con el tipo «Integración» y descargue «SmartHRT Card 2».",
-    "info_step2": "Reinicie Home Assistant y luego Ajustes → Dispositivos y servicios → Añadir integración → «SmartHRT Card».",
+    "info_step1": "Pulse «Abrir en HACS» (o HACS → ⋮ → Repositorios personalizados: añada https://github.com/ebozonne/smartHRT-card2 con el tipo «Integración») y descargue «SmartHRT Card 2».",
+    "info_step2": "Reinicie Home Assistant y pulse «Añadir la integración» (o Ajustes → Dispositivos y servicios → Añadir integración → «SmartHRT Card»).",
     "info_step3": "HACS: elimine el antiguo plugin de panel «SmartHRT Card» y recargue la página. Sus paneles siguen funcionando sin cambios.",
     "info_dismiss": "No volver a mostrar",
-    "info_close": "Cerrar"
+    "info_close": "Cerrar",
+    "info_link_hacs": "Abrir en HACS",
+    "info_link_add": "Añadir la integración",
+    "info_link_github": "Instrucciones en GitHub"
   },
   "mode_values": {
     "initializing": "Inicializando",

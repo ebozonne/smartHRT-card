@@ -94,12 +94,20 @@ const SMARTHRT_EN_FALLBACK = {
   title_info: 'New: alarm link — how to upgrade',
   info_title: 'SmartHRT Card is now an integration',
   info_intro: 'The new version adds the ⏰ alarm link (the target hour follows your phone\'s next alarm). It is installed as an integration that also provides this card.',
-  info_step1: 'HACS → ⋮ → Custom repositories: add https://github.com/ebozonne/smartHRT-card2 with the type "Integration", then download "SmartHRT Card 2".',
-  info_step2: 'Restart Home Assistant, then Settings → Devices & services → Add integration → "SmartHRT Card".',
+  info_step1: 'Press "Open in HACS" (or HACS → ⋮ → Custom repositories: add https://github.com/ebozonne/smartHRT-card2 with the type "Integration"), then download "SmartHRT Card 2".',
+  info_step2: 'Restart Home Assistant, then press "Add the integration" (or Settings → Devices & services → Add integration → "SmartHRT Card").',
   info_step3: 'HACS: remove the old "SmartHRT Card" dashboard plugin, then reload the page. Your dashboards keep working unchanged.',
   info_dismiss: 'Do not show again',
   info_close: 'Close',
+  info_link_hacs: 'Open in HACS',
+  info_link_add: 'Add the integration',
+  info_link_github: 'Instructions on GitHub',
 };
+
+// My Home Assistant links (standard redirect service): open on the user's own instance.
+const SMARTHRT_LINK_HACS = 'https://my.home-assistant.io/redirect/hacs_repository/?owner=ebozonne&repository=smartHRT-card2&category=integration';
+const SMARTHRT_LINK_ADD = 'https://my.home-assistant.io/redirect/config_flow_start/?domain=smarthrt_card';
+const SMARTHRT_LINK_REPO = 'https://github.com/ebozonne/smartHRT-card2#readme';
 
 let SMARTHRT_KEYS = { ...SMARTHRT_EN_FALLBACK, mode_values: {} };
 const SMARTHRT_INFO_DISMISS_KEY = 'smarthrt-card.upgrade-info-dismissed';
@@ -536,7 +544,10 @@ class SmartHRTCard extends HTMLElement {
         .btn-info { position: absolute; top: 6px; right: 34px; z-index: 10; width: 22px; height: 22px; border-radius: 50%; border: none; cursor: pointer; background: var(--primary-color); color: var(--text-primary-color, white); font: italic 700 13px/22px Georgia, serif; padding: 0; box-shadow: 0 0 0 3px rgba(3,169,244,0.25); animation: shrt-pulse 2.4s ease-in-out 3; }
         .btn-info[hidden] { display: none; }
         @keyframes shrt-pulse { 50% { box-shadow: 0 0 0 7px rgba(3,169,244,0); } }
-        .info-box { text-align: left; max-width: 420px; }
+        .info-box { text-align: left; max-width: 420px; user-select: text; -webkit-user-select: text; }
+        .info-link { display: inline-block; margin-top: 6px; padding: 5px 12px; border-radius: 16px; background: var(--primary-color); color: var(--text-primary-color, white); text-decoration: none; font-size: 0.9em; font-weight: 600; }
+        .info-link.secondary { background: transparent; color: var(--primary-color); border: 1px solid var(--primary-color); }
+        .info-links { text-align: center; margin: 4px 0 12px; }
         .info-box h3 { text-align: center; }
         .info-box p, .info-box li { font-size: 0.9em; line-height: 1.4; }
         .info-box ol { padding-left: 1.2em; margin: 8px 0 14px; }
@@ -638,7 +649,12 @@ class SmartHRTCard extends HTMLElement {
         <div class="dialog-box info-box">
           <h3 id="info-title"></h3>
           <p id="info-intro"></p>
-          <ol><li id="info-step1"></li><li id="info-step2"></li><li id="info-step3"></li></ol>
+          <ol>
+            <li><span id="info-step1"></span><br><a class="info-link" id="info-link-hacs" target="_blank" rel="noopener" href="${SMARTHRT_LINK_HACS}"></a></li>
+            <li><span id="info-step2"></span><br><a class="info-link" id="info-link-add" target="_blank" rel="noopener" href="${SMARTHRT_LINK_ADD}"></a></li>
+            <li id="info-step3"></li>
+          </ol>
+          <div class="info-links"><a class="info-link secondary" id="info-link-github" target="_blank" rel="noopener" href="${SMARTHRT_LINK_REPO}"></a></div>
           <div class="dialog-btns">
             <button class="btn-cancel" id="info-dismiss"></button>
             <button class="btn-ok" id="info-close"></button>
@@ -1013,6 +1029,7 @@ class SmartHRTCard extends HTMLElement {
     set('info-title', 'info_title'); set('info-intro', 'info_intro');
     set('info-step1', 'info_step1'); set('info-step2', 'info_step2'); set('info-step3', 'info_step3');
     set('info-dismiss', 'info_dismiss'); set('info-close', 'info_close');
+    set('info-link-hacs', 'info_link_hacs'); set('info-link-add', 'info_link_add'); set('info-link-github', 'info_link_github');
     this._el.infoOverlay.classList.add('open');
   }
 
